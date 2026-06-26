@@ -3,7 +3,7 @@ import { prisma } from "@/prisma/prisma";
 
 export async function POST(request: Request) {
   try {
-    const { author, text, image } = await request.json();
+    const { author, text, image, isAdmin = false } = await request.json();
 
   if (!author?.trim() || !text?.trim()) {
     return NextResponse.json(
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   }
 
   const comment = await prisma.comments.create({
-    data: { author, text, image: image || null },
+    data: { author, text, image: image || null, isAdmin: isAdmin === true},
   });
   
   return NextResponse.json({ data: {...comment} }, { status: 201 });

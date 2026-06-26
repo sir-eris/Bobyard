@@ -12,6 +12,7 @@ type Comment = {
   date: string;
   likes: number;
   image: string | null;
+  isAdmin: boolean;
 };
 type EditableField = "author" | "text" | "image";
 type APIError = string | null;
@@ -107,7 +108,7 @@ export default function Home() {
       const res = await fetch("/api/comments/post", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({...form, isAdmin: true}), // TODO: here hardcoded isAdmin, will need to be through auth
       });
 
       const { data, hasError, error } = await res.json();
@@ -303,7 +304,15 @@ export default function Home() {
 
                 {/* footer */}
                 <div className="flex justify-between items-baseline gap-x-4 mt-8 text-sm">
-                  <div className="flex gap-x-4 text-gray-400 text-sm">
+                  <div className="flex gap-x-3 text-gray-400 text-sm">
+                    {c.isAdmin === true && (
+                      <>
+                        <p className="font-semibold">
+                          <u>Admin</u>
+                        </p>
+                        <span>/</span>
+                      </>
+                    )}
                     <p className="font-semibold">
                       Posted on <u>{new Date(c.date).toLocaleDateString()}</u>
                     </p>

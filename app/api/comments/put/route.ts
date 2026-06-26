@@ -15,6 +15,7 @@ export async function PUT(request: Request) {
         ...(author !== undefined && { author }),
         ...(text !== undefined && { text }),
         ...(image !== undefined && { image: image || null }),
+        // TODO: update time, or some record of edit history
       },
     });
     
