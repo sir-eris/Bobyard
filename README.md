@@ -5,7 +5,7 @@ First, run the following commands to setup the project on port 3000:
 
 If you don't have nvm please install it by:
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh
 ```
 
 The, if you don't have node 25:
